@@ -76,6 +76,13 @@ const toneClasses: Record<MeaningTone, string> = {
     "border-rose-300/20 bg-rose-300/5 text-rose-200",
 };
 
+const sectionClasses = {
+  default: "border-white/8 bg-[#171121]/72",
+  violet: "border-[#a99af0]/18 bg-[#a99af0]/[0.045]",
+  gold: "border-[#d9bc72]/18 bg-[#d9bc72]/[0.045]",
+  caution: "border-rose-300/15 bg-rose-300/[0.035]",
+} as const;
+
 function CardImage({ item }: CardImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -255,13 +262,13 @@ export default function Result({
           animate={{ opacity: 1, y: 0 }}
           className="mx-auto mt-8 max-w-5xl rounded-[1.75rem] border border-[#d8bd77]/18 bg-[#171121]/78 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="max-w-3xl">
               <p className="text-xs uppercase tracking-[0.2em] text-[#a99af0]">
-                Tổng quan trải bài
+                {reading.depthLabel}
               </p>
-              <h2 className="mt-2 text-2xl font-bold text-[#fff8e7]">
-                Bức tranh năng lượng hiện tại
+              <h2 className="mt-3 text-2xl font-bold leading-9 text-[#fff8e7] sm:text-3xl">
+                {reading.headline}
               </h2>
             </div>
 
@@ -272,14 +279,24 @@ export default function Result({
             </span>
           </div>
 
-          <p className="mt-5 text-base leading-8 text-[#d2c8da]">
-            {reading.overview}
-          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
+            <div className="rounded-2xl border border-[#d9bc72]/12 bg-[#d9bc72]/[0.035] p-5">
+              <p className="text-xs uppercase tracking-[0.18em] text-[#d9bc72]">
+                Dấu ấn năng lượng
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[#cfc4d5]">
+                {reading.energyInsight}
+              </p>
+            </div>
 
-          <div className="mt-5 rounded-2xl border border-white/7 bg-black/10 p-4">
-            <p className="text-sm leading-7 text-[#afa5ba]">
-              {reading.energyInsight}
-            </p>
+            <div className="rounded-2xl border border-white/7 bg-black/10 p-5">
+              <p className="text-xs uppercase tracking-[0.18em] text-[#9f95aa]">
+                Mức độ tin cậy của lời đọc
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[#afa5ba]">
+                {reading.confidenceNote}
+              </p>
+            </div>
           </div>
         </motion.section>
 
@@ -471,7 +488,7 @@ export default function Result({
                   <div className="mt-5 space-y-5">
                     <section>
                       <h3 className="text-sm font-semibold text-[#f3e8cb]">
-                        Đây là lá gì?
+                        Bản chất của lá bài
                       </h3>
                       <p className="mt-2 text-sm leading-7 text-[#bdb3c8]">
                         {interpreted.identity}
@@ -498,6 +515,15 @@ export default function Result({
 
                     <section>
                       <h3 className="text-sm font-semibold text-[#f3e8cb]">
+                        Vai trò trong trải bài
+                      </h3>
+                      <p className="mt-2 text-sm leading-7 text-[#bdb3c8]">
+                        {interpreted.roleInsight}
+                      </p>
+                    </section>
+
+                    <section>
+                      <h3 className="text-sm font-semibold text-[#f3e8cb]">
                         Ý nghĩa tại vị trí này
                       </h3>
                       <p className="mt-2 text-sm leading-7 text-[#bdb3c8]">
@@ -507,7 +533,7 @@ export default function Result({
 
                     <section className="rounded-2xl border border-[#a99af0]/15 bg-[#a99af0]/5 p-4">
                       <h3 className="text-sm font-semibold text-[#c9bfff]">
-                        Lá bài đang báo hiệu
+                        Tín hiệu cần chú ý
                       </h3>
                       <p className="mt-2 text-sm leading-7 text-[#bdb3c8]">
                         {interpreted.signal}
@@ -518,10 +544,10 @@ export default function Result({
                       <div className="rounded-2xl border border-emerald-300/12 bg-emerald-300/[0.035] p-4">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-emerald-200">
                           <CircleCheckBig className="h-4 w-4" />
-                          Lời khuyên
+                          Trọng tâm hành động
                         </h3>
                         <p className="mt-2 text-sm leading-7 text-[#bdb3c8]">
-                          {interpreted.advice}
+                          {interpreted.practicalFocus}
                         </p>
                       </div>
 
@@ -535,6 +561,16 @@ export default function Result({
                         </p>
                       </div>
                     </section>
+
+                    <section className="rounded-2xl border border-[#d9bc72]/14 bg-[#d9bc72]/[0.035] p-4">
+                      <h3 className="flex items-center gap-2 text-sm font-semibold text-[#ead48e]">
+                        <MessageCircleHeart className="h-4 w-4" />
+                        Câu hỏi tự soi
+                      </h3>
+                      <p className="mt-2 text-sm italic leading-7 text-[#c9becf]">
+                        “{interpreted.reflectionQuestion}”
+                      </p>
+                    </section>
                   </div>
                 </details>
               </motion.article>
@@ -542,56 +578,149 @@ export default function Result({
           })}
         </div>
 
-        <section className="mt-10 grid gap-5 lg:grid-cols-2">
-          <div className="rounded-[1.75rem] border border-[#a99af0]/16 bg-[#171121]/72 p-6 backdrop-blur-xl">
-            <h2 className="flex items-center gap-3 text-xl font-bold text-[#fff8e7]">
-              <Sparkles className="h-5 w-5 text-[#a99af0]" />
-              Mối liên kết giữa các lá
-            </h2>
-            <p className="mt-4 text-sm leading-8 text-[#c6bbcf]">
-              {reading.connection}
+        <section className="mt-10">
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#a99af0]">
+              {spread === 1
+                ? "Lời đọc dành cho hiện tại"
+                : spread === 3
+                  ? "Chiều sâu của mạch ba lá"
+                  : "Phân tích nhiều tầng của trải bài"}
             </p>
+            <h2 className="mt-3 text-2xl font-bold text-[#fff8e7]">
+              {spread === 1
+                ? "Điều lá bài đang mời bạn nhìn lại"
+                : "Câu chuyện thật sự phía sau các lá bài"}
+            </h2>
           </div>
 
+          <div className="mx-auto mt-6 grid max-w-5xl gap-5 lg:grid-cols-2">
+            {reading.sections.map((section, index) => (
+              <motion.article
+                key={section.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.06 * index }}
+                className={`rounded-[1.75rem] border p-6 backdrop-blur-xl ${
+                  sectionClasses[section.emphasis ?? "default"]
+                }`}
+              >
+                <h3 className="flex items-center gap-3 text-lg font-bold text-[#fff8e7]">
+                  <BookOpenText className="h-5 w-5 text-[#d9bc72]" />
+                  {section.title}
+                </h3>
+                <p className="mt-4 text-sm leading-8 text-[#c6bbcf]">
+                  {section.content}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {reading.currentPath && reading.intentionalPath && (
+          <section className="mx-auto mt-6 grid max-w-5xl gap-5 lg:grid-cols-2">
+            <div className="rounded-[1.75rem] border border-rose-300/14 bg-rose-300/[0.035] p-6 backdrop-blur-xl">
+              <h2 className="flex items-center gap-3 text-lg font-bold text-[#fff8e7]">
+                <AlertTriangle className="h-5 w-5 text-rose-200" />
+                Nếu giữ nguyên cách phản ứng hiện tại
+              </h2>
+              <p className="mt-4 text-sm leading-8 text-[#c6bbcf]">
+                {reading.currentPath}
+              </p>
+            </div>
+
+            <div className="rounded-[1.75rem] border border-emerald-300/14 bg-emerald-300/[0.035] p-6 backdrop-blur-xl">
+              <h2 className="flex items-center gap-3 text-lg font-bold text-[#fff8e7]">
+                <CircleCheckBig className="h-5 w-5 text-emerald-200" />
+                Nếu chủ động thay đổi tại điểm bước ngoặt
+              </h2>
+              <p className="mt-4 text-sm leading-8 text-[#c6bbcf]">
+                {reading.intentionalPath}
+              </p>
+            </div>
+          </section>
+        )}
+
+        <section className="mx-auto mt-6 max-w-5xl rounded-[1.75rem] border border-white/8 bg-[#171121]/72 p-6 backdrop-blur-xl sm:p-8">
+          <div className="text-center">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#d9bc72]">
+              Chỉ dẫn thực tế
+            </p>
+            <h2 className="mt-3 text-2xl font-bold text-[#fff8e7]">
+              Đưa thông điệp của trải bài trở lại đời sống
+            </h2>
+          </div>
+
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            <div className="rounded-2xl border border-emerald-300/14 bg-emerald-300/[0.035] p-5">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-emerald-200">
+                <CircleCheckBig className="h-4 w-4" />
+                Điều nên làm ngay
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-[#c6bbcf]">
+                {reading.guidance.doNow}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-rose-300/14 bg-rose-300/[0.035] p-5">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-rose-200">
+                <AlertTriangle className="h-4 w-4" />
+                Điều không nên làm
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-[#c6bbcf]">
+                {reading.guidance.avoid}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#a99af0]/16 bg-[#a99af0]/[0.04] p-5">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[#c9bfff]">
+                <Lightbulb className="h-4 w-4" />
+                Dấu hiệu cần quan sát
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-[#c6bbcf]">
+                {reading.guidance.observe}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#d9bc72]/16 bg-[#d9bc72]/[0.04] p-5">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[#ead48e]">
+                <Sparkles className="h-4 w-4" />
+                Ranh giới cần giữ
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-[#c6bbcf]">
+                {reading.guidance.boundary}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 rounded-2xl border border-white/8 bg-black/10 p-5 text-center">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#9f95aa]">
+              Câu hỏi để tự soi chiếu
+            </p>
+            <p className="mx-auto mt-3 max-w-3xl text-base italic leading-8 text-[#e2d7e6]">
+              “{reading.guidance.reflection}”
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto mt-6 grid max-w-5xl gap-5 lg:grid-cols-2">
           <div className="rounded-[1.75rem] border border-[#d9bc72]/16 bg-[#171121]/72 p-6 backdrop-blur-xl">
             <h2 className="flex items-center gap-3 text-xl font-bold text-[#fff8e7]">
               <Lightbulb className="h-5 w-5 text-[#d9bc72]" />
-              Kết luận tổng quát
+              Kết luận có căn cứ
             </h2>
             <p className="mt-4 text-sm leading-8 text-[#c6bbcf]">
               {reading.conclusion}
             </p>
           </div>
-        </section>
 
-        <section className="mt-5 grid gap-5 md:grid-cols-3">
-          <div className="rounded-[1.5rem] border border-[#a99af0]/16 bg-[#a99af0]/5 p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#c9bfff]">
-              <MessageCircleHeart className="h-4 w-4" />
-              Thông điệp
+          <div className="rounded-[1.75rem] border border-[#a99af0]/16 bg-[#a99af0]/[0.04] p-6 backdrop-blur-xl">
+            <h2 className="flex items-center gap-3 text-xl font-bold text-[#fff8e7]">
+              <MessageCircleHeart className="h-5 w-5 text-[#c9bfff]" />
+              Thông điệp khép lại
             </h2>
-            <p className="mt-3 text-sm leading-7 text-[#c6bbcf]">
+            <p className="mt-4 text-sm leading-8 text-[#c6bbcf]">
               {reading.finalMessage}
-            </p>
-          </div>
-
-          <div className="rounded-[1.5rem] border border-emerald-300/14 bg-emerald-300/[0.035] p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-emerald-200">
-              <CircleCheckBig className="h-4 w-4" />
-              Lời khuyên chung
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-[#c6bbcf]">
-              {reading.advice}
-            </p>
-          </div>
-
-          <div className="rounded-[1.5rem] border border-rose-300/14 bg-rose-300/[0.035] p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-rose-200">
-              <AlertTriangle className="h-4 w-4" />
-              Cảnh báo
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-[#c6bbcf]">
-              {reading.warning}
             </p>
           </div>
         </section>
