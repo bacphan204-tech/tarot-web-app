@@ -4,7 +4,7 @@ import {
   createSessionToken,
   getAuthConfig,
   getCookie,
-} from "./lib/auth";
+} from "./lib/auth.js";
 
 const PUBLIC_PATHS = new Set([
   "/login.html",

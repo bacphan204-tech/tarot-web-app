@@ -3,7 +3,7 @@ import {
   createSessionToken,
   getAuthConfig,
   isSafeNextPath,
-} from "../lib/auth";
+} from "../lib/auth.js";
 
 interface LoginBody {
   username?: unknown;

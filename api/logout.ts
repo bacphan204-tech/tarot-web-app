@@ -1,6 +1,6 @@
 import {
   createExpiredAuthCookie,
-} from "../lib/auth";
+} from "../lib/auth.js";
 
 export default {
   fetch(request: Request): Response {
