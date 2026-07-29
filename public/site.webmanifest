@@ -1,0 +1,19 @@
+{
+  "name": "Tarot Insight",
+  "short_name": "Tarot",
+  "description": "Trải bài Tarot Rider–Waite–Smith dành cho tình duyên, sự nghiệp và học tập.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080510",
+  "theme_color": "#10091a",
+  "icons": [
+    {
+      "src": "/tarot-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

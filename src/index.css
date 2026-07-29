@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: #f8f0dc;
+  background: #080510;
+  font-synthesis: none;
+  text-rendering: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #080510;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #080510;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* =========================
+   NỀN CHUNG
+========================= */
+
+.mystic-page {
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(93, 53, 154, 0.2),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 10% 85%,
+      rgba(28, 50, 115, 0.16),
+      transparent 32%
+    ),
+    linear-gradient(145deg, #08050f 0%, #10091a 48%, #07040d 100%);
+}
+
+.mystic-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* =========================
+   CHỮ TIẾNG VIỆT
+========================= */
+
+.vi-title {
+  margin: 0;
+  color: #f1d88d;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: clamp(2.35rem, 6vw, 4.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  text-rendering: geometricPrecision;
+  -webkit-text-fill-color: #f1d88d;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.15),
+    0 0 24px rgba(226, 190, 99, 0.2);
+}
+
+.reading-title {
+  margin: 0;
+  color: #f1d88d;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-variant-ligatures: none;
+  text-shadow: 0 0 24px rgba(226, 190, 99, 0.18);
+}
+
+.category-title {
+  margin-top: 0.75rem;
+  color: #fff8e7;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-variant-ligatures: none;
+}
+
+.gold-text {
+  color: #f1d88d;
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: #f1d88d;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+
+/* =========================
+   MẶT LƯNG LÁ BÀI
+   Đã bỏ radial-gradient và glow tròn gây chấm vàng.
+========================= */
+
+.tarot-mini-card,
+.tarot-card-back {
+  border: 1px solid rgba(230, 201, 121, 0.58);
+  background:
+    linear-gradient(
+      135deg,
+      transparent 0 46%,
+      rgba(220, 190, 108, 0.055) 47% 49%,
+      transparent 50% 100%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 0 46%,
+      rgba(220, 190, 108, 0.04) 47% 49%,
+      transparent 50% 100%
+    ),
+    linear-gradient(145deg, #29163d 0%, #120a20 52%, #211131 100%);
+  background-size:
+    18px 18px,
+    18px 18px,
+    auto;
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 5px rgba(9, 5, 15, 0.7),
+    inset 0 0 0 7px rgba(216, 185, 101, 0.2);
+}
+
+/*
+  Không đặt position: relative tại đây vì sẽ ghi đè các class
+  absolute của Tailwind ở màn hình xáo/lật bài.
+*/
+
+.tarot-card-back::before {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #e2c778;
+  font-size: 1.15rem;
+  line-height: 1;
+  text-shadow: 0 0 7px rgba(226, 199, 120, 0.38);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.tarot-card-back {
+  overflow: visible;
+}
+
+.tarot-card-back::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(230, 201, 121, 0.22);
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+
+/* Hover chỉ đổi viền hình chữ nhật, không tạo vòng tròn hoặc đẩy lá. */
+.tarot-card-back:not(:disabled):hover {
+  border-color: rgba(243, 220, 149, 0.92);
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 5px rgba(9, 5, 15, 0.7),
+    inset 0 0 0 7px rgba(216, 185, 101, 0.28);
+}
+
+/* Focus rõ nhưng không tạo quầng tròn. */
+.tarot-card-back:focus,
+.tarot-card-back:focus-visible,
+.tarot-grid-card:focus,
+.tarot-grid-card:focus-visible {
+  outline: 1px solid rgba(243, 220, 149, 0.82);
+  outline-offset: 2px;
+}
+
+.tarot-card-back:active,
+.tarot-grid-card:active {
+  outline: none;
+}
+
+/* =========================
+   BÀN 78 LÁ RESPONSIVE
+========================= */
+
+.tarot-deck-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 188, 114, 0.35) transparent;
+}
+
+.tarot-deck-grid {
+  --card-width: clamp(37px, 3.55vw, 53px);
+  --card-gap: clamp(4px, 0.55vw, 8px);
+
+  display: grid;
+  grid-template-columns: repeat(13, var(--card-width));
+  grid-auto-rows: calc(var(--card-width) * 1.7);
+  gap: var(--card-gap);
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+}
+
+.tarot-grid-card {
+  position: relative;
+  width: var(--card-width);
+  height: calc(var(--card-width) * 1.7);
+  border-radius: clamp(5px, 0.65vw, 9px);
+  transform-origin: center;
+}
+
+.tarot-grid-card::before {
+  font-size: clamp(0.5rem, 0.8vw, 0.82rem);
+}
+
+.tarot-grid-card::after {
+  inset: clamp(4px, 0.45vw, 7px);
+  border-radius: clamp(3px, 0.45vw, 6px);
+}
+
+.tarot-grid-card-selected {
+  opacity: 0.18 !important;
+  filter: grayscale(0.75);
+}
+
+.tarot-face-frame {
+  border: 1px solid rgba(230, 201, 121, 0.55);
+  background: #0f0917;
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(217, 188, 114, 0.08);
+}
+
+/* =========================
+   CHỌN VĂN BẢN
+========================= */
+
+::selection {
+  color: #130c1d;
+  background: #e5ca7b;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 760px) {
+  .tarot-deck-grid {
+    --card-width: 42px;
+    --card-gap: 5px;
+    min-width: 620px;
+    justify-content: start;
+  }
+}
+
+/* =========================
+   GIẢM CHUYỂN ĐỘNG
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
