@@ -1,5 +1,17 @@
 import { next } from "@vercel/functions";
 
+/*
+ * Vercel Routing Middleware hỗ trợ process.env ở runtime Edge.
+ * Khai báo kiểu tối thiểu này giúp trình biên dịch riêng của Vercel
+ * nhận diện process mà không cần phụ thuộc vào Node.js runtime.
+ */
+declare const process: {
+  env: {
+    SITE_AUTH_USER?: string;
+    SITE_AUTH_PASSWORD?: string;
+  };
+};
+
 const AUTH_REALM = "Tarot Private";
 
 function requireLogin(): Response {
@@ -22,8 +34,7 @@ export default function middleware(
   const expectedUsername = process.env.SITE_AUTH_USER;
   const expectedPassword = process.env.SITE_AUTH_PASSWORD;
 
-  // Đóng website nếu Vercel chưa được cấu hình đủ biến môi trường.
-  // Nhờ vậy website không vô tình trở thành công khai.
+  // Nếu thiếu biến môi trường, đóng website để tránh vô tình công khai.
   if (!expectedUsername || !expectedPassword) {
     return new Response(
       "Website chưa được cấu hình thông tin đăng nhập.",
